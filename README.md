@@ -180,7 +180,7 @@ $$\frac{\partial u}{\partial t} = k \frac{\partial^2 u}{\partial x^2}, \quad k =
 
 $$u(x, 0) = H(x + 1) - H(x - 1) = \begin{cases} 1, & |x| \le 1 \\ 0, & |x| > 1 \end{cases}$$
 
-## Analytical Solution via Fourier Transform
+## Analytical Solution via Fourier Transform:
 
 $$\hat{f}(\omega) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} f(x) e^{-i\omega x}\,dx$$
 
@@ -226,6 +226,11 @@ Expressing the definite integral via ${erf}$, we obtain:
 
 $$u(x, t) = \frac{1}{2} \left[ {erf}\left(\frac{1 - x}{\sqrt{t}}\right) - {erf}\left(\frac{-1 - x}{\sqrt{t}}\right) \right]$$
 
-![Описание картинки](distr.png)
+## Temperature distribution in the rod:
 
-![Описание картинки](animation.gif)
+<p align="center">
+  <img src="distribution.png" alt="Model" width="48%" />
+  &nbsp;
+  <img src="animation.gif" alt="Heaviside" width="48%" />
+</p>
+
