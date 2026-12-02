@@ -159,8 +159,73 @@ $$c = \frac{\sum_{i=1}^{n} W_i g_i^3}{\sum_{i=1}^{n} (g_i^3)^2}$$ — Express ou
 | 9 | 23 | 20.105 | 2.895 |
 | 8.5 | 16 | 16.936 | -0.936 |
 
-![Описание картинки](images/diagram.png)
+![Описание картинки](graph.png)
 
 # Problem 3 
 
-The temperature distribution $u$ in a thin, infinite metal rod with a thermally insulated lateral surface is studied. The initial temperature distribution in the rod has the form $u = \dots$, where $H$ is the Heaviside step function. There is no heat source inside the rod. The thermal diffusivity coefficient of the rod is $k = \dots$Solve the problem using the Fourier transform and plot a 3D graph of the resulting solution.Create an animation of the spatiotemporal temperature distribution in the rod for $0 \dots 7$ (i.e., $t \in [0, 7]$).
+The temperature distribution $u = u(x,t)$ in a thin, infinite metal rod with a thermally insulated lateral surface is studied. The initial temperature distribution in the rod has the form $u(x,0) = H(x+1)-H(x-1)$, where $H(x)$ is the Heaviside step function. There is no heat source inside the rod. The thermal diffusivity coefficient of the rod is $k = \frac{1}{4}$ 
+1. Solve the problem using the Fourier transform and plot a 3D graph of the resulting solution.
+2. Create an animation of the spatiotemporal temperature distribution in the rod for $t \in [0, 7]$.
+
+## Formalisation
+### Heat equation for an infinite rod:
+
+$$\frac{\partial u}{\partial t} = k \frac{\partial^2 u}{\partial x^2}, \quad k = \frac{1}{4}$$
+
+### Heaviside step function $H(x)$:
+
+<img src="1200px-Heaviside.svg.png" alt="Heaviside step function" width="350">
+
+### Initial condition:
+
+$$u(x, 0) = H(x + 1) - H(x - 1) = \begin{cases} 1, & |x| \le 1 \\ 0, & |x| > 1 \end{cases}$$
+
+## Analytical Solution via Fourier Transform
+
+$$\hat{f}(\omega) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} f(x) e^{-i\omega x}\,dx$$
+
+$$\mathcal{F}\!\left(\frac{\partial u}{\partial t}\right) = k\,\mathcal{F}\!\left(\frac{\partial^2 u}{\partial x^2}\right)$$
+
+Apply the Fourier transform and solve the resulting ODE in time:
+
+$$\frac{\partial \hat{u}(\omega; t)}{\partial t} = -k\omega^2 \hat{u}(\omega; t)$$
+
+$$\hat{u}(\omega; t) = C \cdot e^{-k\omega^2 t}$$
+
+$$\hat{u}(\omega; t) = \underbrace{\hat{u}(\omega, 0)}_{f(\omega)} \cdot \underbrace{e^{-k\omega^2 t}}_{g(\omega)}$$
+
+Use the convolution theorem to return to physical space:
+
+$$\mathcal{F}^{-1}[f(\omega) \cdot g(\omega)] = f(x) * g(x) = \int_{-\infty}^{\infty} f(\xi)\,g(x - \xi)\,d\xi$$
+
+$$u(x, t) = \mathcal{F}^{-1}\!\left[\hat{u}(\omega, 0) \cdot e^{-k\omega^2 t}\right] = u(x, 0) * \mathcal{F}^{-1}\!\left[e^{-k\omega^2 t}\right]$$
+
+$$\mathcal{F}^{-1}\!\left[e^{-k\omega^2 t}\right] = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{+\infty} e^{-k\omega^2 t} \cdot e^{i\omega x}\,d\omega$$
+
+Evaluate the Gaussian integral to obtain the heat kernel:
+
+$$I = \frac{1}{2\pi} e^{-\frac{x^2}{4kt}} \cdot \frac{1}{\sqrt{kt}} \int_{-\infty}^{\infty} e^{-z^2}\,dz, \qquad \int_{-\infty}^{\infty} e^{-z^2}\,dz = \sqrt{\pi}$$
+
+$$g(x, t) = \frac{1}{\sqrt{4\pi kt}} e^{-\frac{x^2}{4kt}}$$
+
+Write the integral solution and change variables:
+
+$$u(x, t) = \frac{1}{\sqrt{4\pi kt}} \int_{-\infty}^{+\infty} u(\xi, 0) \cdot e^{-\frac{(x - \xi)^2}{4kt}}\,d\xi$$
+
+$$z = \frac{\xi - x}{\sqrt{t}}, \qquad d\xi = \sqrt{t}\,dz$$
+
+The integral transforms to:
+
+$$u(x, t) = \frac{1}{\sqrt{\pi}} \int_{\frac{-1-x}{\sqrt{t}}}^{\frac{1-x}{\sqrt{t}}} e^{-z^2}\,dz$$
+
+Using the error function:
+
+$${erf}(a) = \frac{2}{\sqrt{\pi}} \int_{0}^{a} e^{-z^2}\,dz$$
+
+Expressing the definite integral via ${erf}$, we obtain:
+
+$$u(x, t) = \frac{1}{2} \left[ {erf}\left(\frac{1 - x}{\sqrt{t}}\right) - {erf}\left(\frac{-1 - x}{\sqrt{t}}\right) \right]$$
+
+![Описание картинки](distr.png)
+
+![Описание картинки](animation.gif)
