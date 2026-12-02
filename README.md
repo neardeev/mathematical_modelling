@@ -148,6 +148,18 @@ $$\frac{dS}{dc} = -2 \sum_{i=1}^{n} (W_i - c g_i^3) g_i^3 = 0$$ — Set the deri
 
 $$c = \frac{\sum_{i=1}^{n} W_i g_i^3}{\sum_{i=1}^{n} (g_i^3)^2}$$ — Express our coefficient from the resulting equation.
 
+| Girth | Weight | Model Prediction | Residual |
+| :---: | :---: | :---: | :---: |
+| 9.75 | 27 | 25.561 | 1.439 |
+| 8.375 | 17 | 16.2 | 0.8 |
+| 11 | 41 | 36.707 | 4.293 |
+| 9.75 | 26 | 25.561 | 0.439 |
+| 8.5 | 17 | 16.936 | 0.064 |
+| 12.5 | 49 | 53.864 | -4.864 |
+| 9 | 23 | 20.105 | 2.895 |
+| 8.5 | 16 | 16.936 | -0.936 |
+
+![Описание картинки](images/diagram.png)
 
 # Problem 3 
 
