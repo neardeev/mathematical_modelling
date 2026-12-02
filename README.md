@@ -161,6 +161,10 @@ $$c = \frac{\sum_{i=1}^{n} W_i g_i^3}{\sum_{i=1}^{n} (g_i^3)^2}$$ — Express ou
 
 ![Описание картинки](graph.png)
 
+**Answer:**
+
+$$c=0.02758$$
+
 # Problem 3 
 
 The temperature distribution $u = u(x,t)$ in a thin, infinite metal rod with a thermally insulated lateral surface is studied. The initial temperature distribution in the rod has the form $u(x,0) = H(x+1)-H(x-1)$, where $H(x)$ is the Heaviside step function. There is no heat source inside the rod. The thermal diffusivity coefficient of the rod is $k = \frac{1}{4}$ 
@@ -226,7 +230,7 @@ Expressing the definite integral via ${erf}$, we obtain:
 
 $$u(x, t) = \frac{1}{2} \left[ {erf}\left(\frac{1 - x}{\sqrt{t}}\right) - {erf}\left(\frac{-1 - x}{\sqrt{t}}\right) \right]$$
 
-## Temperature distribution in the rod:
+### Temperature distribution in the rod:
 
 <p align="center">
   <img src="distribution.png" alt="Model" width="48%" />
