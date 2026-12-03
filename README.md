@@ -184,6 +184,8 @@ $$c = \frac{\sum_{i=1}^{n} W_i g_i^3}{\sum_{i=1}^{n} (g_i^3)^2}$$
 
 <img src="images\graph.png" alt="$W = 0.02758 \cdot g^3$" width="750">
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/neardeev/mathematical_modelling/blob/main/Files/Problem2_fit_visualisation.ipynb)
+
 **Answer:**
 
 $$c=0.02758$$
@@ -262,6 +264,8 @@ $$u(x, t) = \frac{1}{2} \left[ {erf}\left(\frac{1 - x}{\sqrt{t}}\right) - {erf}\
   &nbsp;
   <img src="images\animation.gif" alt="Model" width="48%" />
 </p>
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/neardeev/mathematical_modelling/blob/main/Files/Problem3_visualisations.ipynb)
 
 [↑ Back to contents](#contents)
 
