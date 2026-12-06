@@ -271,5 +271,5 @@ $$u(x, t) = \frac{1}{2} \left[ {erf}\left(\frac{1 - x}{\sqrt{t}}\right) - {erf}\
 
 ## My contribution
 I worked on Problem 1: I set up the dimensional analysis, derived the
-dimensionless groups for Models 1-3 and checked the dimensions of the variables.
+dimensionless groups and checked the dimensions of the variables.
 Also reviewed and discussed solutions to Problems 2-3.
